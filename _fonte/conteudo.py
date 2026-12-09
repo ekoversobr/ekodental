@@ -97,4 +97,6 @@ SERVICOS_LINKS = [
      "msg": "extração de siso"},
     {"nome": "Facetas em Resina", "sub": "Cor e formato dos dentes", "icone": "brilho", "cor": "amarelo",
      "msg": "facetas em resina"},
+    {"nome": "Avaliação Geral", "sub": "Consulta, check-up e orçamento", "icone": "prancheta", "cor": "ciano",
+     "msg": "check-up geral"},
 ]
