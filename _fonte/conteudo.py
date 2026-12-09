@@ -77,9 +77,9 @@ LINKS = {
     "extra": "",
     "avaliacoes_url": "https://g.page/r/CXI8iPUpT0s-EBM",
     # Recesso: o aviso some sozinho depois de "recesso_ate" (AAAA-MM-DD). Deixe "" para não mostrar.
-    "recesso_texto": "Recesso de fim de ano: fechada em 24, 25 e 31/12/2026 e 1º/01/2027.",
-    "recesso_dias": ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"],
-    "recesso_ate": "2027-01-01",
+    "recesso_texto": "Recesso de fim de ano: fechada de 22/12/2026 a 06/01/2027. Voltamos dia 07/01.",
+    "recesso_dias": ["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03", "2027-01-04", "2027-01-05", "2027-01-06"],
+    "recesso_ate": "2027-01-06",
 }
 
 # Mensagem padrão de quem vem pelo Instagram (o site acrescenta o código de atendimento no fim).
