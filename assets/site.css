@@ -135,21 +135,21 @@ details p { margin: .6em 0 0; color: #34405a; }
 /* Página /links/ (link da bio) */
 .pagina-links { background: #f3f6fb; }
 .lk { width: min(480px, 100%); margin: 0 auto; padding: 0 16px 28px; }
-.lk-topo { margin: 0 -16px; padding: 30px 20px 64px; text-align: center; color: #fff;
-  background: radial-gradient(120% 90% at 50% 0%, #1f63c9 0%, #0149ad 45%, #0b2a5b 100%); border-radius: 0 0 28px 28px; }
-.lk-logo { border-radius: 22px; background: #fff; padding: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
-.lk-topo h1 { color: #fff; font-size: 1.85rem; margin: 12px 0 2px; }
+.lk-topo { margin: 0 -16px; padding: 30px 20px 64px; text-align: center; color: var(--azul-escuro);
+  background: #fff; border-radius: 0 0 28px 28px; box-shadow: 0 1px 0 var(--borda); }
+.lk-logo { border-radius: 22px; box-shadow: 0 8px 24px rgba(1,73,173,.25); }
+.lk-topo h1 { color: var(--azul); font-size: 1.85rem; margin: 12px 0 2px; }
 .lk-end svg { display: inline-block; vertical-align: -2px; margin-right: 4px; }
 .lk-chamada { font-weight: 600; opacity: .95; margin: 0 0 6px; }
 .lk-end { display: block; font-size: .9rem; opacity: .85; margin: 0 0 12px; }
 .lk-chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .lk-chips li { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 600; padding: 6px 12px;
-  border-radius: 999px; background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.28); }
+  border-radius: 999px; background: #eef3fb; border: 1px solid var(--borda); }
 .lk-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-.lk-status.aberto { color: #8ff0b4; }
-.lk-status.aberto::before { animation: lk-pulso 1.8s infinite; box-shadow: 0 0 0 0 rgba(143,240,180,.7); }
-.lk-status.fechado { color: #ffd2a6; }
-@keyframes lk-pulso { 70% { box-shadow: 0 0 0 7px rgba(143,240,180,0); } 100% { box-shadow: 0 0 0 0 rgba(143,240,180,0); } }
+.lk-status.aberto { color: #138a4b; }
+.lk-status.aberto::before { animation: lk-pulso 1.8s infinite; box-shadow: 0 0 0 0 rgba(19,138,75,.5); }
+.lk-status.fechado { color: #b45309; }
+@keyframes lk-pulso { 70% { box-shadow: 0 0 0 7px rgba(19,138,75,0); } 100% { box-shadow: 0 0 0 0 rgba(19,138,75,0); } }
 
 .lk-principal { position: relative; margin-top: -44px; background: #fff; border-radius: 22px; padding: 14px; box-shadow: 0 14px 38px rgba(11,42,91,.16); }
 .lk-wa { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; text-decoration: none; color: #fff;
