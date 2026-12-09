@@ -12,7 +12,8 @@ from urllib.parse import quote, urlparse
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "_fonte"))
-from conteudo import CLINICA as C, TRATAMENTOS, REDIRECIONAMENTOS, MSG_HOME  # noqa: E402
+from conteudo import (CLINICA as C, TRATAMENTOS, REDIRECIONAMENTOS, MSG_HOME,  # noqa: E402
+                      LINKS as L, MSG_INSTAGRAM, SERVICOS_LINKS)
 
 E = html.escape
 
@@ -57,7 +58,7 @@ def botao_flutuante(prefixo=""):
             f'{icone_wa(prefixo, 34)}</a>')
 
 
-def cabeca(titulo, descricao, caminho, prefixo, jsonld=None, classe_body=""):
+def cabeca(titulo, descricao, caminho, prefixo, jsonld=None, classe_body="", noindex=False):
     canonical = C["url_base"] + caminho
     ld = ""
     if jsonld:
@@ -78,7 +79,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <title>{E(titulo)}</title>
 <meta name="description" content="{E(descricao)}">
 <link rel="canonical" href="{canonical}">
-<meta name="theme-color" content="#0149ad">
+{'<meta name="robots" content="noindex">' + chr(10) if noindex else ""}<meta name="theme-color" content="#0149ad">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{E(titulo)}">
 <meta property="og:description" content="{E(descricao)}">
@@ -271,6 +272,106 @@ def pagina_servico(t):
     escrever(f'{t["slug"]}/index.html', pagina)
 
 
+# Ícones de linha (24x24, traço) usados na /links/.
+_ICONES = {
+    "dente": '<path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7 .5 3 1 6.5 2.8 6.5 1.6 0 1.7-4.5 4.2-4.5s2.6 4.5 4.2 4.5c1.8 0 2.3-3.5 2.8-6.5.5-2.5 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/>',
+    "crianca": '<circle cx="12" cy="12" r="8.5"/><path d="M8.8 14.2a4 4 0 0 0 6.4 0"/><circle cx="9.2" cy="10.5" r=".6" fill="currentColor"/><circle cx="14.8" cy="10.5" r=".6" fill="currentColor"/><path d="M10 3.8c.5 1.4 1.3 2 2.5 2"/>',
+    "raio": '<path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7 .5 3 1 6.5 2.8 6.5 1.6 0 1.7-4.5 4.2-4.5s2.6 4.5 4.2 4.5c1.8 0 2.3-3.5 2.8-6.5.5-2.5 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/><path d="M12.8 6.5 10.6 10h2.8l-2.2 3.5"/>',
+    "implante": '<path d="M6 3.5h12c0 3-2 4.5-6 4.5S6 6.5 6 3.5z"/><path d="M9 10h6M9.5 13h5M10 16h4M10.5 19h3"/><path d="M12 8v13"/>',
+    "aparelho": '<rect x="3" y="8" width="18" height="8" rx="3"/><path d="M3 12h18M8 8v8M12 8v8M16 8v8"/>',
+    "brilho": '<path d="M10 3l1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6z"/><path d="M17.5 13.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
+    "coracao": '<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/>',
+    "lua": '<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/><path d="M15 5h3l-3 3h3"/>',
+    "estrela": '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+    "site": '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
+    "rota": '<path d="M3 11l18-8-8 18-2-8z"/>',
+    "tel": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+    "seta": '<path d="m9 6 6 6-6 6"/>',
+    "pin": '<path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+    "relogio": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    "carro": '<path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2M7.5 13h.01M16.5 13h.01"/>',
+}
+
+
+def ico(nome, tam=22):
+    return (f'<svg aria-hidden="true" viewBox="0 0 24 24" width="{tam}" height="{tam}" fill="none" '
+            f'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+            f'{_ICONES[nome]}</svg>')
+
+
+def pagina_links():
+    """Link da bio do Instagram: WhatsApp em destaque, serviços com mensagem pronta, avaliações e site."""
+    p = "../"
+    sab = "Sáb 9h–12h"  # mesmo horário do site e dos anúncios
+    servicos = "\n".join(
+        f"""      <a class="lk-serv" href="{link_wa(f'Olá! Vim pelo Instagram da Eko Dental e gostaria de agendar uma avaliação de {s["msg"]}.')}" target="_blank" rel="noopener" data-wa data-servico="links: {E(s['msg'])}">
+        <span class="lk-ico c-{s['cor']}">{ico(s['icone'])}</span>
+        <strong>{E(s['nome'])}</strong>
+        <small>{E(s['sub'])}</small>
+        <span class="lk-seta">{ico('seta', 18)}</span>
+      </a>""" for s in SERVICOS_LINKS)
+    extra = f'      <li>{ico("carro", 15)}<span>{E(L["extra"])}</span></li>\n' if L.get("extra") else ""
+    recesso = ""
+    if L.get("recesso_texto"):
+        recesso = (f'  <p class="lk-recesso" data-ate="{L["recesso_ate"]}">{E(L["recesso_texto"])}</p>\n')
+    corpo = f"""<main class="lk">
+  <header class="lk-topo">
+    <img class="lk-logo" src="{p}assets/{C["logo"]}" alt="Eko Dental" width="84" height="84">
+    <h1>Eko Dental</h1>
+    <p class="lk-chamada">{E(L["chamada"])}</p>
+    <p class="lk-end">{ico('pin', 16)}<span>{E(C["rua"])} · {E(L["referencia"])}</span></p>
+    <ul class="lk-chips">
+      <li id="lk-status" class="lk-status" data-recesso="{','.join(L.get('recesso_dias', []))}" hidden></li>
+      <li>{ico('relogio', 15)}<span>Seg–Sex 8h–18h · {sab}</span></li>
+{extra}    </ul>
+  </header>
+
+  <section class="lk-principal" aria-label="Contato">
+    <a class="lk-wa" href="{link_wa(MSG_INSTAGRAM)}" target="_blank" rel="noopener" data-wa data-servico="links: principal">
+      <span class="lk-wa-ico">{icone_wa(p, 26)}</span>
+      <span class="lk-wa-txt"><strong>Agendar pelo WhatsApp</strong><small>Recepção · {E(C["telefone_exibicao"])}</small></span>
+      <span class="lk-seta">{ico('seta', 20)}</span>
+    </a>
+    <div class="lk-duo">
+      <a class="lk-sec" href="{MAPA}" target="_blank" rel="noopener">{ico('rota', 18)}<span>Como chegar</span></a>
+      <a class="lk-sec" href="tel:+{C["whatsapp"]}">{ico('tel', 18)}<span>Ligar agora</span></a>
+    </div>
+  </section>
+
+  <section aria-labelledby="lk-serv-titulo">
+    <h2 id="lk-serv-titulo" class="lk-rotulo">Escolha seu atendimento odontológico</h2>
+    <div class="lk-grade">
+{servicos}
+    </div>
+  </section>
+
+  <section aria-labelledby="lk-mais-titulo">
+    <h2 id="lk-mais-titulo" class="lk-rotulo">Conheça mais</h2>
+    <a class="lk-linha lk-ouro" href="{L["avaliacoes_url"]}" target="_blank" rel="noopener">
+      <span class="lk-ico c-amarelo">{ico('estrela')}</span>
+      <span class="lk-linha-txt"><strong>Avaliações da Eko Dental no Google</strong><small>Veja relatos reais de pacientes no Geisel</small></span>
+      <span class="lk-seta">{ico('seta', 18)}</span>
+    </a>
+    <a class="lk-linha" href="{p}">
+      <span class="lk-ico c-azul">{ico('site')}</span>
+      <span class="lk-linha-txt"><strong>Ver site completo</strong><small>Tratamentos, localização e como agendar</small></span>
+      <span class="lk-seta">{ico('seta', 18)}</span>
+    </a>
+  </section>
+
+{recesso}  <footer class="lk-rodape">
+    <p>{E(L["razao_social"])} · CNPJ {E(L["cnpj"])}</p>
+    <p>Responsável técnica: {E(L["direcao"])} · <a href="{p}privacidade/">Privacidade</a></p>
+  </footer>
+</main>
+</body>
+</html>
+"""
+    pagina = cabeca("Eko Dental | Links", "Agende na Eko Dental, dentistas no Geisel, João Pessoa: WhatsApp, como chegar, tratamentos e avaliações.",
+                    "links/", p, jsonld_clinica(), "pagina-links", noindex=True) + corpo
+    escrever("links/index.html", pagina)
+
+
 def pagina_privacidade():
     p = "../"
     corpo = f"""{topo(p)}<main>
@@ -344,6 +445,7 @@ if __name__ == "__main__":
     for t in TRATAMENTOS:
         pagina_servico(t)
     pagina_privacidade()
+    pagina_links()
     redirecionamentos()
     pagina_404()
     sitemap()

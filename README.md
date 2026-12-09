@@ -11,6 +11,7 @@ Site estático da Eko Dental (odontologia no Geisel, João Pessoa), publicado pe
 | `/tratamento-de-canal/` | Tratamento de canal |
 | `/extracao-de-siso/` | Extração de siso |
 | `/facetas-em-resina/` | Facetas em resina |
+| `/links/` | Link da bio do Instagram (noindex, fora do sitemap). Textos em `LINKS` e `SERVICOS_LINKS` no conteudo.py |
 | `/privacidade/` | Política de privacidade (LGPD) |
 | `/*.html` antigos (agendamento, implante-dentario, sedacao-consciente, etc.) | Endereços da versão anterior, redirecionam para as páginas novas mantendo o gclid |
 

@@ -65,3 +65,36 @@ REDIRECIONAMENTOS = {
     "limpeza-dental.html": "",
     "clareamento-dental.html": "",
 }
+
+# Página /links/ (link da bio do Instagram).
+LINKS = {
+    "razao_social": "Eko Dental",
+    "cnpj": "32.874.403/0001-56",
+    "direcao": "Dra. Caroline Chaves, cirurgiã-dentista (CRO-PB 6742)",
+    "chamada": "Dentistas no Geisel · João Pessoa",
+    "referencia": "Em cima do Lojão da Econômica do Geisel",
+    # Diferencial que aparece como selo no topo. Deixe "" para não mostrar.
+    "extra": "",
+    "avaliacoes_url": "https://g.page/r/CXI8iPUpT0s-EBM",
+    # Recesso: o aviso some sozinho depois de "recesso_ate" (AAAA-MM-DD). Deixe "" para não mostrar.
+    "recesso_texto": "Recesso de fim de ano: fechada em 24, 25 e 31/12/2026 e 1º/01/2027.",
+    "recesso_dias": ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"],
+    "recesso_ate": "2027-01-01",
+}
+
+# Mensagem padrão de quem vem pelo Instagram (o site acrescenta o código de atendimento no fim).
+MSG_INSTAGRAM = "Olá! Vim pelo Instagram da Eko Dental e gostaria de agendar uma avaliação."
+
+# Cartões de serviço da /links/. "icone" = nome do desenho em gerar_site.py; "cor" = classe do quadradinho.
+SERVICOS_LINKS = [
+    {"nome": "Sedação Consciente", "sub": "Para quem tem medo de dentista", "icone": "coracao", "cor": "verde",
+     "msg": "sedação consciente"},
+    {"nome": "Implantes", "sub": "Reponha dentes perdidos", "icone": "implante", "cor": "anil",
+     "msg": "implante dentário"},
+    {"nome": "Tratamento de Canal", "sub": "Mantenha o dente natural", "icone": "raio", "cor": "rosa",
+     "msg": "tratamento de canal"},
+    {"nome": "Extração de Siso", "sub": "Com opção de sedação", "icone": "dente", "cor": "azul",
+     "msg": "extração de siso"},
+    {"nome": "Facetas em Resina", "sub": "Cor e formato dos dentes", "icone": "brilho", "cor": "amarelo",
+     "msg": "facetas em resina"},
+]
