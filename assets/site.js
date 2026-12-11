@@ -86,7 +86,7 @@
         return;
       }
       var pedido = proc === "uma avaliação" ? "agendar uma avaliação" : "agendar uma avaliação de " + proc;
-      var msg = "Olá, tudo bem? Me chamo " + nome + ". Cliquei no anúncio da Eko Dental no Google e gostaria de " +
+      var msg = "Olá, tudo bem? Me chamo " + nome + ". Vim do Google e gostaria de " +
         pedido + ". (cód. " + dados.codigo + ")";
       envio.href = "https://wa.me/" + envio.href.split("wa.me/")[1].split("?")[0] + "?text=" + encodeURIComponent(msg);
       avisarGTM(proc);
