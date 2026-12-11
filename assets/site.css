@@ -207,3 +207,15 @@ details p { margin: .6em 0 0; color: #34405a; }
 
 /* Número ímpar de cartões: o último ocupa a linha inteira. */
 .lk-grade > .lk-serv:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* Card de autoridade e prova social (Google + Instagram) */
+.card-prova { display: flex; align-items: center; gap: 14px; margin: 20px 0 22px; padding: 13px 16px; background: #fff; border: 1px solid var(--borda); border-radius: 12px; max-width: 480px; box-shadow: 0 2px 10px rgba(11,42,91,.05); text-align: left; }
+.card-prova img { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid var(--azul); }
+.card-prova-texto { font-size: .9rem; line-height: 1.35; color: var(--suave); }
+.card-prova-texto strong { display: block; color: var(--azul-escuro); font-size: .98rem; font-weight: 700; }
+.card-prova-links { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.card-prova-google, .card-prova-insta { display: inline-flex; align-items: center; gap: 6px; color: var(--azul-escuro); text-decoration: none; font-size: .88rem; }
+.card-prova-google:hover, .card-prova-insta:hover { text-decoration: underline; }
+.card-prova-estrelas { color: #c9850a; letter-spacing: 1px; font-size: .95rem; }
+.card-prova-insta svg { width: 15px; height: 15px; flex-shrink: 0; color: var(--azul); }
+.lp-card .card-prova { margin: 0 auto 18px; padding: 11px 14px; background: #f6f9fe; box-shadow: none; max-width: 100%; }
+.lp-card .card-prova img { width: 50px; height: 50px; }
