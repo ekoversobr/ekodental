@@ -129,7 +129,39 @@ def rodape(prefixo):
 """
 
 
-def jsonld_clinica():
+ICONE_INSTA = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+               'stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>'
+               '<path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>')
+
+
+def card_prova(prefixo, titulo, tam=58, estilo="", recuo="    "):
+    """Cartão de autoridade: logo, nome, CRO da RT, nota no Google e Instagram."""
+    attr = f' style="{estilo}"' if estilo else ""
+    r = recuo
+    return f"""{r}<div class="card-prova"{attr}>
+{r}  <img src="{prefixo}assets/{C["logo"]}" alt="{C["nome"]}" width="{tam}" height="{tam}">
+{r}  <div class="card-prova-texto">
+{r}    <strong>{E(titulo)}</strong>
+{r}    {E(C["rt_cargo"])} · {E(C["rt_cro"])}
+{r}    <div class="card-prova-links">
+{r}      <a class="card-prova-google" href="{C["google_maps_url"]}" target="_blank" rel="noopener"><span class="card-prova-estrelas" aria-hidden="true">★★★★★</span><span><b>{C["google_nota"]}</b> no Google · {C["google_avaliacoes"]} avaliações</span></a>
+{r}      <a class="card-prova-insta" href="https://www.instagram.com/{C["instagram"]}/" target="_blank" rel="noopener">{ICONE_INSTA}<span><b>{E(C["instagram_seguidores"])}</b> seguidores · @{C["instagram"]}</span></a>
+{r}    </div>
+{r}  </div>
+{r}</div>
+"""
+
+
+def jsonld_clinica(reputacao=False):
+    ld = _jsonld_base()
+    if reputacao:
+        ld["sameAs"] = [f'https://www.instagram.com/{C["instagram"]}/']
+        ld["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": C["google_nota"].replace(",", "."),
+                                 "reviewCount": C["google_avaliacoes"]}
+    return ld
+
+
+def _jsonld_base():
     return {
         "@context": "https://schema.org",
         "@type": "Dentist",
@@ -175,7 +207,7 @@ def pagina_inicial():
     <p class="selo">{E(C["bairro_curto"])} · {E(C["cidade"])}</p>
     <h1>Dentista no {E(C["bairro_curto"])}, {E(C["cidade"])}</h1>
     <p class="lead">Sedação consciente, implantes, tratamento de canal, extração de siso e facetas em resina. Fale com a equipe pelo WhatsApp e agende sua avaliação.</p>
-    <p class="acoes">{botao_wa("Agendar avaliação pelo WhatsApp")}</p>
+{card_prova("", "Eko Dental - Dentistas Especializados")}    <p class="acoes">{botao_wa("Agendar avaliação pelo WhatsApp")}</p>
     <ul class="fatos">
       <li>{ICONE_PIN}<span>{E(C["rua"])}, {E(C["bairro"])}</span></li>
       <li>{ICONE_RELOGIO}<span>{E(C["horario_curto"])}</span></li>
@@ -216,7 +248,7 @@ def pagina_inicial():
       <p class="info">{ICONE_PIN}<span>{E(C["rua"])}<br>{E(C["bairro"])}, {E(C["cidade"])} - {E(C["uf"])}<br>CEP {E(C["cep"])}</span></p>
       <p class="info">{ICONE_RELOGIO}<span>Segunda a sexta, 8h às 18h<br>Sábado, 9h às 12h<br>Atendimento com horário agendado</span></p>
       <p class="acoes">{botao_wa("Agendar pelo WhatsApp")}
-        <a class="btn btn-claro" href="{MAPA}" target="_blank" rel="noopener">Ver no mapa</a></p>
+        <a class="btn btn-claro" href="{C["google_maps_url"]}" target="_blank" rel="noopener">Ver no mapa</a></p>
     </div>
     <div class="cartao-rt">
       <p class="rotulo">Responsável técnica</p>
@@ -230,7 +262,7 @@ def pagina_inicial():
     pagina = cabeca(
         f'Dentista no {C["bairro_curto"]}, {C["cidade"]} | {C["nome"]}',
         f'Dentista no {C["bairro_curto"]}, {C["cidade"]}: sedação consciente, implantes, tratamento de canal, extração de siso e facetas em resina. Agende sua avaliação pelo WhatsApp.',
-        "", "", jsonld_clinica()) + corpo + rodape("")
+        "", "", jsonld_clinica(reputacao=True)) + corpo + rodape("")
     escrever("index.html", pagina)
 
 
@@ -247,7 +279,7 @@ def pagina_servico(t):
     </a>
     <h1 id="lp-titulo">{E(t["h1"])}</h1>
     <p class="lp-sub">{E(t["sub"])}</p>
-    <form id="form-agendar" novalidate>
+{card_prova(p, C["rt_nome"], 50)}    <form id="form-agendar" novalidate>
       <label for="nome">Seu nome</label>
       <input id="nome" name="nome" type="text" autocomplete="given-name" maxlength="60" placeholder="Como podemos chamar você?" required>
       <label for="procedimento">Procedimento</label>
@@ -328,7 +360,7 @@ def pagina_links():
   </header>
 
   <section class="lk-principal" aria-label="Contato">
-    <a class="lk-wa" href="{link_wa(MSG_INSTAGRAM)}" target="_blank" rel="noopener" data-wa data-servico="links: principal">
+{card_prova(p, "Eko Dental - Dentistas Especializados", estilo="margin:0 0 14px;max-width:100%;padding:11px 10px;gap:10px")}    <a class="lk-wa" href="{link_wa(MSG_INSTAGRAM)}" target="_blank" rel="noopener" data-wa data-servico="links: principal">
       <span class="lk-wa-ico">{icone_wa(p, 26)}</span>
       <span class="lk-wa-txt"><strong>Agendar pelo WhatsApp</strong><small>Recepção · {E(C["telefone_exibicao"])}</small></span>
       <span class="lk-seta">{ico('seta', 20)}</span>

@@ -18,6 +18,12 @@ CLINICA = {
     "url_base": "https://ekoversobr.github.io/ekodental/",
     "gtm": "GTM-P57ZS496",
     "logo": "logo-eko-dental.png",
+    # Cartão de autoridade (home, LPs e /links/). Atualize os números quando mudarem.
+    "instagram": "ekodental_",
+    "instagram_seguidores": "+6,2 mil",
+    "google_maps_url": "https://maps.app.goo.gl/pzKZrgSWezm5cewS7",
+    "google_nota": "5,0",
+    "google_avaliacoes": 90,
 }
 
 TRATAMENTOS = [
