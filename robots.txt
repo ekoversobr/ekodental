@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://ekoversobr.github.io/ekodental/sitemap.xml
