@@ -3,3 +3,12 @@ __pycache__/
 node_modules/
 dist/
 .wrangler/
+
+*.psd
+*.ai
+*.mp4
+*.mov
+*.docx
+*.xlsx
+*.pdf
+_privado/
