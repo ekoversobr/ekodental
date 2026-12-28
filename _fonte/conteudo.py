@@ -16,7 +16,7 @@ CLINICA = {
     "rt_cro": "CRO-PB 6742",
     "horario_curto": "Seg a sex, 8h às 18h · Sáb, 9h às 12h",
     "url_base": "https://ekoversobr.github.io/ekodental/",
-    "gtm": "GTM-P57ZS496",
+    "gtm": "GTM-MZCGBMTL",
     "logo": "logo-eko-dental.png",
     # Cartão de autoridade (home, LPs e /links/). Atualize os números quando mudarem.
     "instagram": "ekodental_",

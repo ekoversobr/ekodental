@@ -15,7 +15,7 @@ Site institucional da Eko Dental (Ernesto Geisel, João Pessoa), no modelo do si
 - Páginas novas: `index.html`, `equipe/`, `dentista-no-geisel/`, `sedacao-consciente-joao-pessoa/`, `implante-dentario-joao-pessoa/`, `extracao-de-siso-joao-pessoa/`, `odontopediatria-joao-pessoa/`, `404.html`. Toda página nova entra também em `vite.config.mjs` e em `public/sitemap.xml`.
 
 ## Rastreio (não mudar sem ok)
-- GTM `GTM-P57ZS496` em todas as páginas (inserido pelo `render.mjs`).
+- GTM `GTM-MZCGBMTL` em todas as páginas (inserido pelo `render.mjs`).
 - `site.js`: código de atendimento `ED…` + `gclid` na mensagem do WhatsApp e na planilha (Apps Script), evento `whatsapp_click` no dataLayer.
 
 ## Páginas mantidas como estavam (`public/`)
