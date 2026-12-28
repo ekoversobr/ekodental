@@ -134,7 +134,6 @@ function lateral(path) {
   return `<div class="sidebar-links">
             <h3>No Ernesto Geisel</h3>
             <p class="sidebar-hours">${clinica.rua} · em cima do Lojão da Econômica<br>Seg a sex, 8h às 18h · Sáb, 9h às 12h</p>
-            <p class="sidebar-holiday" data-hide-after="2027-01-07T00:00:00-03:00">Recesso: fechada de <strong>22/12/2026 a 06/01/2027</strong>.</p>
             <a href="${clinica.mapa}" data-contact-position="contact" target="_blank" rel="noopener noreferrer">Traçar rota no Google Maps ↗</a>
           </div>
           <nav class="sidebar-links" aria-labelledby="links-relacionados">
