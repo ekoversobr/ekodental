@@ -57,6 +57,86 @@
         "firingTriggerId": ["903"],
         "tagFiringOption": "ONCE_PER_EVENT",
         "notes": "Template Eko Verso: lead = clique que abre o WhatsApp (evento whatsapp_click do site). Evento-chave no GA4."
+      },
+      {
+        "accountId": "6405577578",
+        "containerId": "287209300",
+        "tagId": "907",
+        "name": "Conversion Linker",
+        "type": "gclidw",
+        "parameter": [
+          { "type": "BOOLEAN", "key": "enableCrossDomain", "value": "false" },
+          { "type": "BOOLEAN", "key": "acceptIncoming", "value": "true" },
+          { "type": "TEMPLATE", "key": "conversionCookiePrefix", "value": "_gcl" }
+        ],
+        "firingTriggerId": ["2147479553"],
+        "tagFiringOption": "ONCE_PER_EVENT",
+        "notes": "Conversion Linker: guarda o gclid para a conversao do Google Ads casar com o clique do anuncio. Dispara em todas as paginas."
+      },
+      {
+        "accountId": "6405577578",
+        "containerId": "287209300",
+        "tagId": "908",
+        "name": "Google Ads - Conversao - Lead WhatsApp",
+        "type": "awct",
+        "parameter": [
+          { "type": "TEMPLATE", "key": "conversionId", "value": "414506515" },
+          { "type": "TEMPLATE", "key": "conversionLabel", "value": "HrRlCK2RlM4dEJO808UB" },
+          { "type": "BOOLEAN", "key": "enableConversionLinker", "value": "true" },
+          { "type": "TEMPLATE", "key": "conversionCookiePrefix", "value": "_gcl" },
+          { "type": "BOOLEAN", "key": "enableProductReportingCheckbox", "value": "false" },
+          { "type": "BOOLEAN", "key": "enableNewCustomerReportingCheckbox", "value": "false" },
+          { "type": "BOOLEAN", "key": "rdp", "value": "false" }
+        ],
+        "firingTriggerId": ["903"],
+        "tagFiringOption": "ONCE_PER_EVENT",
+        "notes": "Conversao do Google Ads AW-414506515/HrRlCK2RlM4dEJO808UB. Dispara no evento whatsapp_click (gatilho 903), que agora so vem de clique em botao (o formulario usa envio_formulario). Nova divisao de metas (2026-12-28): esta mede o CONTATO/clique no WhatsApp. O 'Lead de mensagem' de verdade (mensagem recebida) deve virar conversao OFFLINE via codigo ED + gclid. Ver 09-rastreio/ficha-de-rastreio.md."
+      },
+      {
+        "accountId": "6405577578",
+        "containerId": "287209300",
+        "tagId": "912",
+        "name": "GA4 - Evento - generate_lead (Formulario)",
+        "type": "gaawe",
+        "parameter": [
+          { "type": "BOOLEAN", "key": "sendEcommerceData", "value": "false" },
+          { "type": "TEMPLATE", "key": "eventName", "value": "generate_lead" },
+          { "type": "TEMPLATE", "key": "measurementIdOverride", "value": "{{CONST - GA4 ID}}" },
+          {
+            "type": "LIST",
+            "key": "eventSettingsTable",
+            "list": [
+              { "type": "MAP", "map": [
+                { "type": "TEMPLATE", "key": "parameter", "value": "lead_method" },
+                { "type": "TEMPLATE", "key": "parameterValue", "value": "formulario" } ] },
+              { "type": "MAP", "map": [
+                { "type": "TEMPLATE", "key": "parameter", "value": "servico" },
+                { "type": "TEMPLATE", "key": "parameterValue", "value": "{{DLV - procedimento}}" } ] },
+              { "type": "MAP", "map": [
+                { "type": "TEMPLATE", "key": "parameter", "value": "origem_anuncio" },
+                { "type": "TEMPLATE", "key": "parameterValue", "value": "{{DLV - origem_anuncio}}" } ] }
+            ]
+          }
+        ],
+        "firingTriggerId": ["909"],
+        "tagFiringOption": "ONCE_PER_EVENT",
+        "notes": "Lead por ENVIO do formulario (evento envio_formulario do site). Evento-chave no GA4, separado do whatsapp_click."
+      },
+      {
+        "accountId": "6405577578",
+        "containerId": "287209300",
+        "tagId": "913",
+        "name": "Google Ads - Conversao - Envio de formulario",
+        "type": "awct",
+        "parameter": [
+          { "type": "TEMPLATE", "key": "conversionId", "value": "COLAR_CONVERSION_ID" },
+          { "type": "TEMPLATE", "key": "conversionLabel", "value": "COLAR_CONVERSION_LABEL" },
+          { "type": "BOOLEAN", "key": "enableConversionLinker", "value": "true" },
+          { "type": "TEMPLATE", "key": "conversionCookiePrefix", "value": "_gcl" }
+        ],
+        "firingTriggerId": ["909"],
+        "tagFiringOption": "ONCE_PER_EVENT",
+        "notes": "Meta 'Envio de formulario'. PENDENTE: criar a acao de conversao no Google Ads (categoria Enviar formulario de lead) e colar aqui o conversionId e o conversionLabel. NAO publicar com os valores COLAR_*."
       }
     ],
     "trigger": [
@@ -72,6 +152,22 @@
             "parameter": [
               { "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" },
               { "type": "TEMPLATE", "key": "arg1", "value": "whatsapp_click" }
+            ]
+          }
+        ]
+      },
+      {
+        "accountId": "6405577578",
+        "containerId": "287209300",
+        "triggerId": "909",
+        "name": "CE - envio_formulario",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              { "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" },
+              { "type": "TEMPLATE", "key": "arg1", "value": "envio_formulario" }
             ]
           }
         ]
@@ -111,6 +207,30 @@
           { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" },
           { "type": "BOOLEAN", "key": "setDefaultValue", "value": "false" },
           { "type": "TEMPLATE", "key": "name", "value": "origem_anuncio" }
+        ]
+      },
+      {
+        "accountId": "6405577578",
+        "containerId": "287209300",
+        "variableId": "910",
+        "name": "DLV - metodo",
+        "type": "v",
+        "parameter": [
+          { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" },
+          { "type": "BOOLEAN", "key": "setDefaultValue", "value": "false" },
+          { "type": "TEMPLATE", "key": "name", "value": "metodo" }
+        ]
+      },
+      {
+        "accountId": "6405577578",
+        "containerId": "287209300",
+        "variableId": "911",
+        "name": "DLV - procedimento",
+        "type": "v",
+        "parameter": [
+          { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" },
+          { "type": "BOOLEAN", "key": "setDefaultValue", "value": "false" },
+          { "type": "TEMPLATE", "key": "name", "value": "procedimento" }
         ]
       }
     ]
