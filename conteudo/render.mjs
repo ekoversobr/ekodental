@@ -147,6 +147,61 @@ function lateral(path) {
           </a>`;
 }
 
+// Formulário "Agende sua avaliação" (home e páginas de serviço). O site.js monta
+// a mensagem, abre o WhatsApp pelo #wa-envio e dispara o evento envio_formulario.
+const servicosForm = [
+  ['uma avaliação', 'Avaliação / consulta geral'],
+  ['sedação consciente', 'Sedação consciente'],
+  ['implante dentário', 'Implantes dentários'],
+  ['extração de siso', 'Extração de siso'],
+  ['odontopediatria', 'Dentista infantil (Espaço Kids)'],
+  ['tratamento de canal', 'Tratamento de canal'],
+  ['facetas em resina', 'Facetas em resina']
+];
+const servicoPorPagina = {
+  '/sedacao-consciente-joao-pessoa/': 'sedação consciente',
+  '/implante-dentario-joao-pessoa/': 'implante dentário',
+  '/extracao-de-siso-joao-pessoa/': 'extração de siso',
+  '/odontopediatria-joao-pessoa/': 'odontopediatria',
+  '/tratamento-de-canal/': 'tratamento de canal',
+  '/facetas-em-resina/': 'facetas em resina',
+  '/dentista-no-geisel/': 'uma avaliação'
+};
+
+function formulario(path) {
+  const sel = servicoPorPagina[path] || 'uma avaliação';
+  const opcoes = servicosForm.map(([v, n]) => `<option value="${v}"${v === sel ? ' selected' : ''}>${n}</option>`).join('');
+  return `<section class="section agendar" id="agendar" aria-labelledby="agendar-titulo">
+      <div class="container">
+        <div class="agendar-card">
+          <div class="agendar-texto">
+            <h2 id="agendar-titulo">Agende sua avaliação</h2>
+            <p>Deixe seu nome e o atendimento que procura. Ao enviar, o WhatsApp abre com a sua mensagem pronta e a equipe responde no horário de atendimento.</p>
+            <p class="agendar-nota">Seg a sex, 8h às 18h · Sáb, 9h às 12h<br>Responsável técnica: Dra. Caroline Chaves, CRO-PB 6742</p>
+          </div>
+          <form id="form-agendar" novalidate>
+            <div class="campo">
+              <label for="form-nome">Nome e sobrenome</label>
+              <input id="form-nome" name="nome" type="text" autocomplete="name" maxlength="80" placeholder="Como podemos chamar você?" required>
+            </div>
+            <div class="campo">
+              <label for="form-procedimento">Qual atendimento você procura?</label>
+              <select id="form-procedimento" name="procedimento">${opcoes}</select>
+            </div>
+            <div class="campo">
+              <label for="form-telefone">Telefone <span class="campo-opcional">(opcional)</span></label>
+              <input id="form-telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(83) 9 0000-0000">
+              <small class="campo-ajuda">É por onde entramos em contato com você, se precisar.</small>
+            </div>
+            <button type="submit" class="btn btn-wa btn-large">${waIcon} Agendar pelo WhatsApp</button>
+            <p id="form-aviso" class="form-aviso" role="status" aria-live="polite"></p>
+          </form>
+          <a id="wa-envio" class="oculto" href="${waLink('')}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">WhatsApp</a>
+        </div>
+      </div>
+    </section>`;
+}
+
 const GTM = 'GTM-P57ZS496';
 const gtmHead = `<!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM}');</script>`;
@@ -159,6 +214,7 @@ export function render(html, path) {
   html = html.replace(/<!--wa:([^>]*)-->/g, (_, msg) => waLink(msg));
   html = html.replace(/<!--wa-icone-->/g, waIcon);
   html = html.replace('<!--lateral-->', () => lateral(path));
+  if (html.includes('<!--formulario-->')) html = html.replace('<!--formulario-->', () => formulario(path));
   if (html.includes('<!--directory-->')) html = html.replace('<!--directory-->', directory());
   if (html.includes('<!--partners-->')) html = html.replace('<!--partners-->', roster(equipe.filter(p => !p.direcao && p.foto), '(min-width: 43rem) 160px, clamp(88px, 28vw, 124px)'));
   if (!html.includes('service-content-grid')) return html;

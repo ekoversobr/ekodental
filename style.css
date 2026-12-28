@@ -1482,3 +1482,50 @@ h4 {
 
 .guide-link { text-align: center; margin-top: 1.5rem; }
 .guide-link a { color: var(--eko-royal); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+
+/* ===== Formulário "Agende sua avaliação" (home e páginas de serviço) ===== */
+.oculto { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.agendar { background: var(--eko-ice); }
+.agendar-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  background: var(--eko-white);
+  border: 1px solid var(--eko-border);
+  border-radius: var(--eko-radius-lg);
+  box-shadow: var(--eko-shadow-md);
+  padding: 40px;
+}
+.agendar-texto h2 { font-family: var(--font-heading); color: var(--eko-royal-dark); font-size: 1.7rem; line-height: 1.2; margin: 0 0 12px; }
+.agendar-texto p { color: var(--eko-muted); margin: 0 0 12px; line-height: 1.6; }
+.agendar-texto .agendar-nota { font-size: .85rem; }
+#form-agendar { display: flex; flex-direction: column; gap: 16px; }
+#form-agendar .campo { display: flex; flex-direction: column; gap: 6px; }
+#form-agendar label { font-family: var(--font-heading); font-weight: 600; color: var(--eko-text); font-size: .95rem; }
+#form-agendar .campo-opcional { font-weight: 500; color: var(--eko-muted); font-size: .85rem; }
+#form-agendar input,
+#form-agendar select {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--eko-text);
+  width: 100%;
+  padding: 13px 14px;
+  border: 1.5px solid var(--eko-border-strong);
+  border-radius: var(--eko-radius-sm);
+  background: var(--eko-white);
+}
+#form-agendar input:focus,
+#form-agendar select:focus { outline: none; border-color: var(--eko-royal); box-shadow: 0 0 0 3px var(--eko-sky-soft); }
+#form-agendar .campo-ajuda { color: var(--eko-muted); font-size: .82rem; }
+#form-agendar .btn { width: 100%; margin-top: 4px; }
+.form-aviso { min-height: 1.2em; margin: 0; font-size: .9rem; font-weight: 600; color: var(--eko-royal-dark); text-align: center; }
+
+.btn-wa { background: linear-gradient(135deg, #169447 0%, #14793c 100%); color: var(--eko-white); border-color: transparent; box-shadow: 0 10px 24px rgba(20, 121, 60, 0.28); }
+.btn-wa:hover,
+.btn-wa:focus-visible { background: linear-gradient(135deg, #13803d 0%, #106532 100%); color: var(--eko-white); transform: translateY(-1px); box-shadow: 0 12px 28px rgba(16, 101, 50, 0.34); }
+
+@media (max-width: 52rem) {
+  .agendar-card { grid-template-columns: 1fr; gap: 28px; padding: 28px 22px; }
+}
