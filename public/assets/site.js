@@ -7,7 +7,8 @@
  * 2. Se ENDPOINT estiver preenchido, o par código + gclid é enviado uma vez
  *    para a planilha (aba "Cliques do site"). Nenhum dado pessoal é enviado.
  * 3. Todos os links com data-wa recebem o código no fim da mensagem.
- * 4. No clique, envia o evento "whatsapp_click" para o dataLayer (GTM).
+ * 4. No clique de botão envia "whatsapp_click"; no envio do formulário envia
+ *    "envio_formulario" para o dataLayer (GTM). Um clique = um evento.
  */
 (function () {
   "use strict";
@@ -60,18 +61,17 @@
     } catch (e) { /* segue sem registrar */ }
   }
 
-  function avisarGTM(servico) {
+  function pushEvento(nome, extra) {
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-      event: "whatsapp_click",
-      servico: servico || "",
-      origem_anuncio: dados.gclid ? "google_ads" : "outra"
-    });
+    var d = { event: nome, origem_anuncio: dados.gclid ? "google_ads" : "outra" };
+    if (extra) for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) d[k] = extra[k];
+    window.dataLayer.push(d);
   }
 
   // Páginas de serviço: formulário curto que abre o WhatsApp com a mensagem pronta.
-  // O envio passa por um link wa.me real (#wa-envio) para o acionador de clique
-  // em links do GTM continuar contando a conversão "Contato".
+  // Abre o WhatsApp pelo link real #wa-envio e dispara o evento próprio
+  // "envio_formulario" (NÃO o whatsapp_click), para a meta de formulário não se
+  // sobrepor à meta de contato (um clique = uma conversão).
   var form = document.getElementById("form-agendar");
   var envio = document.getElementById("wa-envio");
   if (form && envio) {
@@ -85,19 +85,22 @@
         form.nome.focus();
         return;
       }
+      var tel = form.telefone ? form.telefone.value.trim().replace(/\s+/g, " ") : "";
       var pedido = proc === "uma avaliação" ? "agendar uma avaliação" : "agendar uma avaliação de " + proc;
-      var msg = "Olá, tudo bem? Me chamo " + nome + ". Vim do Google e gostaria de " +
-        pedido + ". (cód. " + dados.codigo + ")";
+      var msg = "Olá, tudo bem? Me chamo " + nome + ". Vim do Google e gostaria de " + pedido + ".";
+      if (tel) msg += " Meu telefone para contato: " + tel + ".";
+      msg += " (cód. " + dados.codigo + ")";
       envio.href = "https://wa.me/" + envio.href.split("wa.me/")[1].split("?")[0] + "?text=" + encodeURIComponent(msg);
-      avisarGTM(proc);
+      pushEvento("envio_formulario", { metodo: "formulario", procedimento: proc, telefone: tel ? "sim" : "nao", pagina: location.pathname, codigo: dados.codigo });
       aviso.textContent = "Abrindo o WhatsApp…";
       envio.click();
     });
   }
 
-  var links = document.querySelectorAll("a[data-wa]");
+  var links = document.querySelectorAll("a[data-wa], a[href^=\"https://wa.me/\"]");
   for (var i = 0; i < links.length; i++) {
     var a = links[i];
+    if (a.id === "wa-envio") continue; // link do formulário: já tratado acima, não contar como "Contato"
     try {
       var url = new URL(a.href);
       var texto = url.searchParams.get("text") || "";
@@ -107,7 +110,7 @@
     } catch (e) { /* mantém o link original */ }
 
     a.addEventListener("click", function (ev) {
-      avisarGTM(ev.currentTarget.getAttribute("data-servico"));
+      pushEvento("whatsapp_click", { metodo: "botao", servico: ev.currentTarget.getAttribute("data-servico") || "" });
     });
   }
   // Página /links/: selo "Aberto agora / Fechado" pelo horário de João Pessoa
