@@ -134,4 +134,36 @@
       if (aviso && hoje > aviso.getAttribute("data-ate")) aviso.hidden = true;
     } catch (e) { /* navegador antigo: sem selo */ }
   }
+
+  // Banner de consentimento (LGPD), igual ao do site principal (../site.js).
+  // O padrão "negado" e a restauração do aceite salvo ficam no <head> de cada página.
+  // Links com data-consent-abrir reabrem a faixa para rever a escolha.
+  var cbEl = document.getElementById("consent-banner");
+  if (cbEl) {
+    var CB_KEY = "ekodental_consent";
+    var cbLer = function () { try { return localStorage.getItem(CB_KEY); } catch (e) { return null; } };
+    var cbEscolher = function (valor) {
+      try { localStorage.setItem(CB_KEY, valor); } catch (e) { /* navegação privada */ }
+      if (typeof gtag === "function") {
+        gtag("consent", "update", { ad_storage: valor, ad_user_data: valor, ad_personalization: valor, analytics_storage: valor });
+      }
+      // Se o Pixel do Meta já carregou nesta página, acompanha a nova escolha.
+      if (typeof fbq === "function") fbq("consent", valor === "granted" ? "grant" : "revoke");
+      if (valor === "granted") {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "consent_granted" });
+      }
+      cbEl.hidden = true;
+    };
+    document.getElementById("consent-accept").addEventListener("click", function () { cbEscolher("granted"); });
+    document.getElementById("consent-reject").addEventListener("click", function () { cbEscolher("denied"); });
+    if (!cbLer()) cbEl.hidden = false;
+    var cbAbrir = document.querySelectorAll("[data-consent-abrir]");
+    for (var c = 0; c < cbAbrir.length; c++) {
+      cbAbrir[c].addEventListener("click", function () {
+        cbEl.hidden = false;
+        document.getElementById("consent-accept").focus();
+      });
+    }
+  }
 })();

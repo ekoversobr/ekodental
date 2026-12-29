@@ -1529,3 +1529,18 @@ h4 {
 @media (max-width: 52rem) {
   .agendar-card { grid-template-columns: 1fr; gap: 28px; padding: 28px 22px; }
 }
+
+/* Banner de consentimento de cookies (LGPD) */
+.consent-banner { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 1000; max-width: 680px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15); border-radius: 12px; padding: 1rem 1.15rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.consent-banner[hidden] { display: none; }
+.consent-banner .consent-text { margin: 0; font-size: 0.9rem; line-height: 1.45; color: #28589A; flex: 1 1 260px; }
+.consent-banner .consent-text a { color: #004CBF; text-decoration: underline; }
+.consent-actions { display: flex; align-items: center; gap: 0.75rem; flex: 0 0 auto; }
+.consent-accept { white-space: nowrap; }
+.consent-reject { background: none; border: 0; padding: 0.4rem 0.2rem; color: #64748b; font-size: 0.85rem; text-decoration: underline; cursor: pointer; }
+.consent-reject:hover { color: #28589A; }
+@media (max-width: 32rem) {
+  .consent-banner { flex-direction: column; align-items: stretch; }
+  .consent-banner .consent-text { flex: none; }
+  .consent-actions { justify-content: space-between; }
+}

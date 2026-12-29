@@ -145,4 +145,32 @@
       if (aviso && hoje > aviso.getAttribute("data-ate")) aviso.hidden = true;
     } catch (e) { /* navegador antigo: sem selo */ }
   }
+
+  // Banner de consentimento (LGPD) — Consent Mode v2 avançado.
+  // O padrão "negado" e a restauração do aceite salvo ficam no <head> (render.mjs).
+  // Aqui só mostramos a faixa na 1ª visita e tratamos os cliques.
+  var cbEl = document.getElementById("consent-banner");
+  if (cbEl) {
+    var CB_KEY = "ekodental_consent";
+    var cbSaved = null;
+    try { cbSaved = localStorage.getItem(CB_KEY); } catch (e) { cbSaved = null; }
+    if (!cbSaved) {
+      cbEl.hidden = false;
+      var cbAceitar = document.getElementById("consent-accept");
+      var cbRecusar = document.getElementById("consent-reject");
+      if (cbAceitar) cbAceitar.addEventListener("click", function () {
+        try { localStorage.setItem(CB_KEY, "granted"); } catch (e) { /* navegação privada */ }
+        if (typeof gtag === "function") {
+          gtag("consent", "update", { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted", analytics_storage: "granted" });
+        }
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "consent_granted" });
+        cbEl.hidden = true;
+      });
+      if (cbRecusar) cbRecusar.addEventListener("click", function () {
+        try { localStorage.setItem(CB_KEY, "denied"); } catch (e) { /* navegação privada */ }
+        cbEl.hidden = true;
+      });
+    }
+  }
 })();

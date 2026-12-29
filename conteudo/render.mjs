@@ -207,8 +207,25 @@ const gtmHead = `<!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM}');</script>`;
 const gtmBody = `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`;
 
+// Consent Mode v2 (avançado): padrão negado ANTES do GTM carregar; restaura o aceite salvo.
+const consentInit = `<!-- Consent Mode v2 -->
+  <script>
+  window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+  try{if(localStorage.getItem('ekodental_consent')==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});dataLayer.push({event:'consent_granted'});}}catch(e){}
+  </script>`;
+
+// Banner de consentimento (LGPD). Mostrado só na 1ª visita (lógica em site.js).
+const consentBanner = `<div id="consent-banner" class="consent-banner" hidden role="dialog" aria-label="Aviso de cookies">
+    <p class="consent-text">Usamos cookies para medir resultados e melhorar sua experiência. Você escolhe. <a href="/privacidade/">Política de Privacidade</a></p>
+    <div class="consent-actions">
+      <button type="button" id="consent-accept" class="btn btn-primary consent-accept">Aceitar</button>
+      <button type="button" id="consent-reject" class="consent-reject">Recusar</button>
+    </div>
+  </div>`;
+
 export function render(html, path) {
-  html = html.replace(/<head>/, () => '<head>\n  ' + gtmHead).replace(/<body([^>]*)>/, (m) => m + '\n  ' + gtmBody);
+  html = html.replace(/<head>/, () => '<head>\n  ' + consentInit + '\n  ' + gtmHead).replace(/<body([^>]*)>/, (m) => m + '\n  ' + gtmBody + '\n  ' + consentBanner);
   html = html.replace(/<!--cabecalho-->/, () => cabecalho(path === '/'));
   html = html.replace(/<!--rodape(?: msg="([^"]*)")?-->/, (_, msg) => rodape(msg));
   html = html.replace(/<!--wa:([^>]*)-->/g, (_, msg) => waLink(msg));

@@ -219,3 +219,18 @@ details p { margin: .6em 0 0; color: #34405a; }
 .card-prova-insta svg { width: 15px; height: 15px; flex-shrink: 0; color: var(--azul); }
 .lp-card .card-prova { margin: 0 auto 18px; padding: 11px 14px; background: #f6f9fe; box-shadow: none; max-width: 100%; }
 .lp-card .card-prova img { width: 50px; height: 50px; }
+
+/* Banner de consentimento de cookies (LGPD) */
+.consent-banner { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 1000; max-width: 680px; margin: 0 auto; background: #fff; border: 1px solid var(--borda); box-shadow: 0 8px 30px rgba(0,0,0,.15); border-radius: 12px; padding: 1rem 1.15rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+.consent-banner[hidden] { display: none; }
+.consent-text { margin: 0; font-size: .9rem; line-height: 1.45; color: #28589a; flex: 1 1 260px; text-align: left; }
+.consent-text a { color: #004cbf; }
+.consent-actions { display: flex; align-items: center; gap: .75rem; }
+.consent-accept { background: #004cbf; color: #fff; border: 0; border-radius: 999px; padding: .7rem 1.3rem; font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer; }
+.consent-reject { background: none; border: 0; padding: .4rem .2rem; color: #64748b; font: inherit; font-size: .85rem; text-decoration: underline; cursor: pointer; }
+.consent-abrir { background: none; border: 0; padding: 0; color: var(--azul); font: inherit; text-decoration: underline; cursor: pointer; }
+@media (max-width: 32rem) {
+  .consent-banner { flex-direction: column; align-items: stretch; }
+  .consent-text { flex: none; }
+  .consent-actions { justify-content: space-between; }
+}

@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<!-- Consent Mode v2 -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+try{if(localStorage.getItem('ekodental_consent')==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});dataLayer.push({event:'consent_granted'});}}catch(e){}
+</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -22,13 +28,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:locale" content="pt_BR">
 <link rel="icon" href="../assets/favicon-64.png" sizes="64x64">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/site.css?v=ca5dc29e">
-<script src="../assets/site.js?v=47e05ef1" defer></script>
+<link rel="stylesheet" href="../assets/site.css?v=3a538d81">
+<script src="../assets/site.js?v=de462a9a" defer></script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MZCGBMTL" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+<div id="consent-banner" class="consent-banner" hidden role="dialog" aria-label="Aviso de cookies">
+  <p class="consent-text">Usamos cookies para medir resultados e melhorar sua experiência. Você escolhe. <a href="../privacidade/">Política de Privacidade</a></p>
+  <div class="consent-actions">
+    <button type="button" id="consent-accept" class="consent-accept">Aceitar</button>
+    <button type="button" id="consent-reject" class="consent-reject">Recusar</button>
+  </div>
+</div>
 <header class="topo">
   <div class="topo-in">
     <a class="marca" href="../" aria-label="Eko Dental, página inicial">
@@ -45,7 +58,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <section class="secao">
   <div class="in estreito texto">
     <h1>Política de privacidade</h1>
-    <p>Última atualização: 17 de novembro de 2026.</p>
+    <p>Última atualização: 29 de dezembro de 2026.</p>
     <p>Esta política explica como o site da Eko Dental (Av. Valdemar Naziazeno, 940, Ernesto Geisel, João Pessoa - PB, CEP 58075-000) trata informações de quem o visita, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
     <h2>O que coletamos neste site</h2>
     <p>Nas páginas de agendamento, o nome e o procedimento que você informa servem apenas para montar a mensagem do WhatsApp. Eles não são gravados pelo site. O contato acontece pelo WhatsApp, quando você decide enviar a mensagem. Não informe dados de saúde no site.</p>
@@ -53,7 +66,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <h2>Para que usamos</h2>
     <p>Para saber quais anúncios trazem pacientes e informar ao Google Ads quais cliques resultaram em agendamento ou tratamento. Isso permite investir melhor e mostrar menos anúncios irrelevantes.</p>
     <h2>Cookies e ferramentas de terceiros</h2>
-    <p>O site usa o Google Tag Manager e as ferramentas de medição do Google Ads, que podem gravar cookies no seu navegador. Você pode apagar ou bloquear cookies nas configurações do navegador.</p>
+    <p>O site usa o Google Tag Manager para carregar ferramentas de medição: Google Analytics e Google Ads, do Google, e Pixel da Meta (Facebook e Instagram). Elas mostram como o site é usado e quais anúncios geram contatos, e podem gravar cookies no seu navegador.</p>
+    <p>Na primeira visita, você escolhe se aceita esses cookies:</p>
+    <ul>
+      <li><strong>Se aceitar:</strong> as ferramentas do Google e o Pixel da Meta gravam cookies e registram páginas visitadas, cliques no WhatsApp e envios do formulário. O serviço escolhido no formulário ou ligado ao botão do WhatsApp também pode ser registrado. Seu nome e seu telefone não são enviados a essas ferramentas.</li>
+      <li><strong>Se recusar:</strong> o Pixel da Meta não é carregado e o Google não grava cookies de medição ou de anúncios. O Google ainda pode receber sinais de uso sem cookies, para estatísticas.</li>
+    </ul>
+    <p>Você pode mudar de ideia quando quiser: <button type="button" class="consent-abrir" data-consent-abrir>rever minha escolha de cookies</button>. Para remover cookies já gravados, use as configurações do navegador.</p>
     <h2>Mensagens pelo WhatsApp</h2>
     <p>As conversas pelo WhatsApp são usadas para atendimento e agendamento. Informações clínicas são tratadas na consulta, com sigilo profissional.</p>
     <h2>Seus direitos</h2>
