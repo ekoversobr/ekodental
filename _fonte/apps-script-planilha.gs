@@ -14,7 +14,9 @@
  *
  * O site envia só o código (ex.: ED7F3K), o GCLID e a página. Nenhum dado pessoal.
  */
-const PLANILHA_ID = '1HyUW0yUAtypG257qhs-vM4GLVGHqmkOHkcYzLXbc6og';
+// Planilha ENXUTA (nova, criada em 2026-12-29). A antiga `1HyUW0yUAtypG257qhs-vM4GLVGHqmkOHkcYzLXbc6og` vira backup.
+// Ao aplicar: cole este PLANILHA_ID no script da planilha (Extensões > Apps Script) e reimplante (Implantar > Gerenciar implantações > editar > Nova versão). O /exec e o site NÃO mudam.
+const PLANILHA_ID = '1qEOBMlOi0tmZDmN28EKRieDui2bC4XSL-m8bHtVNZkE';
 const ABA = 'Cliques do site';
 
 function doPost(e) {
